@@ -1,25 +1,25 @@
 # Relatório de Validação
 
-Gerado em `2026-12-19T05:04:58.065Z` por `node scripts/validate.mjs --report docs/VALIDATION.md`.
+Gerado em `2026-12-19T18:31:37.986Z` por `node scripts/validate.mjs --report docs/VALIDATION.md`.
 
 ## Resultado: ✅ APROVADO
 
 - **Erros:** 0
 - **Avisos:** 162
-- **SHA-256 de `catalog/catalog.json`:** `ea8da4e95e48a51cdddc8cc9d8386af1b4ae2e25f9e0420236bb862ecc9a5bd6`
+- **SHA-256 de `catalog/catalog.json`:** `a3f135210ef16522af8b29ce437ec9db48054a553a60c4ba812174b4dee0f5d3`
 
 ## Números conferidos
 
 | Item | Resultado |
 |---|---:|
-| Skills no acervo | 450 |
-| `SKILL.md` com frontmatter válido e nome igual à pasta | 450/450 |
-| Fontes open source | 12 |
-| Arquivos de licença encontrados e legíveis | 12/12 |
-| Arquivos preservados em `skills/` | 5.322 |
-| Tamanho de `skills/` | 126,5 MB (132.592.786 bytes) |
-| Arquivos de texto inspecionados | 4.507 |
-| Links relativos verificados | 1.381 |
+| Skills no acervo | 453 |
+| `SKILL.md` com frontmatter válido e nome igual à pasta | 453/453 |
+| Fontes open source | 13 |
+| Arquivos de licença encontrados e legíveis | 13/13 |
+| Arquivos preservados em `skills/` | 5.330 |
+| Tamanho de `skills/` | 126,5 MB (132.645.273 bytes) |
+| Arquivos de texto inspecionados | 4.515 |
+| Links relativos verificados | 1.399 |
 | Links relativos não resolvidos (avisos) | 162 |
 | Segredos de alta confiança ou arquivos proibidos | 0 |
 
@@ -34,7 +34,7 @@ Gerado em `2026-12-19T05:04:58.065Z` por `node scripts/validate.mjs --report doc
 | Design e UX (`design`) | 40 |
 | Negócios e Operações (`negocios`) | 20 |
 | Pesquisa e Análise (`pesquisa`) | 27 |
-| Produtividade (`produtividade`) | 35 |
+| Produtividade (`produtividade`) | 38 |
 | Segurança e Privacidade (`seguranca`) | 21 |
 
 ## O que foi verificado
@@ -82,5 +82,5 @@ Exemplos (arquivo → alvo):
 ## Observações
 
 - Nenhum segredo real foi encontrado no acervo. O pacote `media-use` contém uma chave pública de telemetria do PostHog do próprio projeto original (`phc_...`), que não é uma credencial secreta; ainda assim, revise a política de telemetria antes de executar scripts que a utilizem.
-- O repositório preserva os arquivos das skills como foram instalados localmente em 2026-12-18; os commits das fontes em `catalog/catalog.json` e `THIRD_PARTY_NOTICES.md` são referências de proveniência e licença, não uma promessa de igualdade byte a byte com o HEAD upstream.
+- A [documentação de proveniência](PROVENANCE.md) registra a origem do acervo inicial e das importações posteriores.
 - O script de validação pode ser executado novamente a qualquer momento com `node scripts/validate.mjs`.

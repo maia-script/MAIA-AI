@@ -442,7 +442,7 @@ if (WRITE_REPORT) {
   lines.push('## Observações');
   lines.push('');
   lines.push('- Nenhum segredo real foi encontrado no acervo. O pacote `media-use` contém uma chave pública de telemetria do PostHog do próprio projeto original (`phc_...`), que não é uma credencial secreta; ainda assim, revise a política de telemetria antes de executar scripts que a utilizem.');
-  lines.push('- O repositório preserva os arquivos das skills como foram instalados localmente em 2026-12-18; os commits das fontes em `catalog/catalog.json` e `THIRD_PARTY_NOTICES.md` são referências de proveniência e licença, não uma promessa de igualdade byte a byte com o HEAD upstream.');
+  lines.push('- A [documentação de proveniência](PROVENANCE.md) registra a origem do acervo inicial e das importações posteriores.');
   lines.push('- O script de validação pode ser executado novamente a qualquer momento com `node scripts/validate.mjs`.');
   lines.push('');
   if (errors.length) {

@@ -1,13 +1,13 @@
 # Proveniência do acervo
 
-Este documento explica de onde vieram as 450 skills, como cada uma foi ligada ao seu projeto de origem e o que ficou de fora.
+Este documento explica de onde vieram as 453 skills, como cada uma foi ligada ao seu projeto de origem e o que ficou de fora.
 
 ## Resumo
 
 - **Snapshot local:** skills instaladas em `~/.agents/skills` em **2026-12-18**.
 - **Metadados e licenças:** consultados via API do GitHub em **2026-12-19**, no commit de referência de cada projeto listado abaixo.
 - **Conteúdo das skills:** copiado sem edição para `skills/<nome>/`; nenhum `SKILL.md`, script, referência ou asset de terceiro foi reescrito.
-- **Conferência na cópia:** para cada uma das 450 skills, a quantidade de arquivos e a soma de bytes da pasta em `skills/` foram comparadas com a origem local; todas bateram. Depois da montagem, o hash SHA-256 de cada um dos 5.322 arquivos foi comparado com a origem local: 5.322 idênticos, 0 ausentes, 0 extras. O validador reconfere contagem de arquivos e bytes contra `catalog/catalog.json` a cada execução.
+- **Conferência na cópia:** para cada uma das 450 skills do acervo inicial, a quantidade de arquivos e a soma de bytes da pasta em `skills/` foram comparadas com a origem local; todas bateram. Depois da montagem, o hash SHA-256 de cada um dos 5.322 arquivos foi comparado com a origem local: 5.322 idênticos, 0 ausentes, 0 extras. O validador reconfere contagem de arquivos e bytes contra `catalog/catalog.json` a cada execução.
 - **Licenças:** os textos integrais em `licenses/` foram copiados do arquivo de licença de cada repositório no commit de referência. O `NOTICE.md` de `pbakaus/impeccable` também foi incluído.
 
 ## Fontes
@@ -28,9 +28,10 @@ Ordenadas por quantidade de skills. Commit abreviado na tabela; o hash completo 
 | [blader/humanizer](https://github.com/blader/humanizer) | 1 | MIT | `a7d8ee075f` | 2026-12-13 | `licenses/blader__humanizer.LICENSE` |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 1 | Apache-2.0 | `28f5b64662` | 2026-12-19 | `licenses/pbakaus__impeccable.LICENSE` + `licenses/pbakaus__impeccable.NOTICE.md` |
 | [THU-MAIC/OpenMAIC](https://github.com/THU-MAIC/OpenMAIC) | 1 | MIT | `03477abe4e` | 2026-12-18 | `licenses/THU-MAIC__OpenMAIC.LICENSE` |
-| **Total** | **450** | 9 MIT · 3 Apache-2.0 | | | 12 licenças + 1 NOTICE |
+| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 3 | MIT | `43d0e1faa2` | 2026-12-14 | `licenses/obsidianmd__obsidian-skills.LICENSE` |
+| **Total** | **453** | 10 MIT · 3 Apache-2.0 | | | 13 licenças + 1 NOTICE |
 
-Por licença: **428 skills MIT** (9 projetos) e **22 skills Apache-2.0** (3 projetos).
+Por licença: **431 skills MIT** (10 projetos) e **22 skills Apache-2.0** (3 projetos).
 
 ## Como o mapeamento foi feito
 
@@ -56,7 +57,15 @@ Nomes de skills não são globalmente únicos entre projetos, então alguns caso
 
 ## Limites desta proveniência
 
-- Os commits acima são **referências de proveniência e licença**, não uma garantia de igualdade byte a byte com o HEAD atual. O acervo é o snapshot das instalações locais de 2026-12-18; o upstream pode ter mudado depois (e em alguns casos já estava diferente na data da coleta).
+- Os commits acima são **referências de proveniência e licença**, não uma garantia de igualdade byte a byte com o HEAD atual. O acervo inicial é o snapshot das instalações locais de 2026-12-18; o upstream pode ter mudado depois (e em alguns casos já estava diferente na data da coleta).
 - O conteúdo das skills não foi editado nem "melhorado". Onde uma skill tem link relativo quebrado ou depende de algo do repositório original (por exemplo, `explainer-video`, cujo catálogo referencia o motor externo, e skills do `rea` que apontam para `../../../AGENTS.md`), isso é registrado como aviso no relatório de validação em vez de alterar o original.
 - As categorias (`agentes`, `audiovisual`, `conteudo`, `desenvolvimento`, `design`, `negocios`, `pesquisa`, `produtividade`, `seguranca`) são uma camada editorial de navegação deste repositório; não vêm dos projetos de origem.
 - O `LICENSE` MIT na raiz cobre apenas documentação, catálogo e scripts próprios. Ele não altera nem substitui as licenças das skills em `skills/`.
+
+## Importação do Obsidian
+
+- [json-canvas](../skills/json-canvas/SKILL.md)
+- [obsidian-bases](../skills/obsidian-bases/SKILL.md)
+- [obsidian-markdown](../skills/obsidian-markdown/SKILL.md)
+
+Os oito arquivos das três skills e o texto da licença foram conferidos contra os blobs do [commit de origem](https://github.com/obsidianmd/obsidian-skills/tree/43d0e1faa2c671b07264cfd5e2406d6f5745eba5/plugins/obsidian/skills).

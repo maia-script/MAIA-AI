@@ -36,11 +36,11 @@ node scripts/install-skill.mjs humanizer --force
 Comportamento:
 
 - Os nomes são validados contra `catalog/catalog.json`; nomes desconhecidos encerram o comando com erro antes de qualquer cópia.
-- **Nunca sobrescreve** uma pasta existente sem `--force`. Com `--force`, a pasta de destino daquela skill é removida e recopiada por inteiro (evita misturar arquivos de versões diferentes).
-- Antes de copiar, confere conflitos de todas as skills selecionadas; se houver qualquer conflito sem `--force`, não copia nenhuma.
-- Depois de copiar, confere que `SKILL.md` existe e que a quantidade de arquivos bate com a registrada no catálogo. Divergência gera aviso e código de saída diferente de zero.
-- Recusa um `--target` que aponte para dentro do próprio repositório.
-- Códigos de saída: `0` sucesso; `1` erro de uso, nome inválido ou conflito; `2` divergência de arquivos após a cópia.
+- O instalador confere todas as origens e conflitos antes de publicar qualquer pasta. Com `--force`, prepara e verifica a cópia inteira antes de trocar a versão existente.
+- A verificação exige um `SKILL.md` regular e confere a contagem de arquivos e bytes. Links simbólicos e junções dentro das skills são recusados.
+- As instalações no mesmo destino usam a pasta temporária `.maia-ai-install.lock` para evitar concorrência. Se uma troca falhar, o instalador tenta desfazer as anteriores. Após uma interrupção ou uma falha de restauração, confira essa pasta, especialmente as cópias `old-*`, antes de remover a trava.
+- O destino real fica fora do repositório, inclusive quando o caminho informado passa por um link ou uma junção.
+- Códigos de saída `0` para sucesso, `1` para erro de instalação e `2` para divergência do catálogo.
 
 Para desinstalar, apague a pasta `<destino>/<nome>`.
 

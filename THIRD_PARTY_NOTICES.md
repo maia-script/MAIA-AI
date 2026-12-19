@@ -1,6 +1,6 @@
 # Avisos de Terceiros (Third-Party Notices)
 
-O **MAIA-AI** reúne, sem alterar o conteúdo original, skills de 12 projetos open source. Cada skill continua sob a licença do seu projeto de origem. Os textos integrais das licenças estão em [`licenses/`](licenses/) e foram copiados do arquivo de licença de cada repositório no commit de referência.
+O **MAIA-AI** reúne, sem alterar o conteúdo original, skills de 13 projetos open source. Cada skill continua sob a licença do seu projeto de origem. Os textos integrais das licenças estão em [`licenses/`](licenses/) e foram copiados do arquivo de licença de cada repositório no commit de referência.
 
 A licença MIT do pacote deste repositório cobre apenas a documentação, o catálogo e os scripts próprios de organização/validação — não relicencia as skills de terceiros.
 
@@ -20,6 +20,7 @@ A licença MIT do pacote deste repositório cobre apenas a documentação, o cat
 | [THU-MAIC/OpenMAIC](https://github.com/THU-MAIC/OpenMAIC) | 1 | [MIT](licenses/THU-MAIC__OpenMAIC.LICENSE) | `03477abe4e18` (2026-12-18) | `licenses/THU-MAIC__OpenMAIC.LICENSE` |
 | [morluto/rea](https://github.com/morluto/rea) | 7 | [MIT](licenses/morluto__rea.LICENSE) | `974123b8294f` (2026-12-19) | `licenses/morluto__rea.LICENSE` |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 2 | [MIT](licenses/Leonxlnx__taste-skill.LICENSE) | `bada7b70eb0c` (2026-12-17) | `licenses/Leonxlnx__taste-skill.LICENSE` |
+| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 3 | [MIT](licenses/obsidianmd__obsidian-skills.LICENSE) | `43d0e1faa2` (2026-12-14) | `licenses/obsidianmd__obsidian-skills.LICENSE` |
 
 ## Detalhes por projeto
 
@@ -132,3 +133,10 @@ A licença MIT do pacote deste repositório cobre apenas a documentação, o cat
 - **Texto da licença:** [`licenses/Leonxlnx__taste-skill.LICENSE`](licenses/Leonxlnx__taste-skill.LICENSE)
 - **Skills no acervo:** 2
 
+
+### obsidianmd/obsidian-skills
+
+- **Repositório** https://github.com/obsidianmd/obsidian-skills
+- **Licença** [MIT](licenses/obsidianmd__obsidian-skills.LICENSE)
+- **Commit de origem** [43d0e1faa2c671b07264cfd5e2406d6f5745eba5](https://github.com/obsidianmd/obsidian-skills/commit/43d0e1faa2c671b07264cfd5e2406d6f5745eba5)
+- **Skills** `json-canvas`, `obsidian-bases`, `obsidian-markdown`

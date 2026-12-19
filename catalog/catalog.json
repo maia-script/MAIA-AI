@@ -1,13 +1,13 @@
 {
   "name": "MAIA-AI",
   "version": 1,
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-19T18:29:13.690Z",
   "description": "Biblioteca central de skills de IA para agentes locais, com catalogo, proveniencia e licencas preservadas.",
   "totals": {
-    "skills": 450,
-    "sources": 12,
-    "files": 5322,
-    "bytes": 132592786,
+    "skills": 453,
+    "sources": 13,
+    "files": 5330,
+    "bytes": 132645273,
     "categories": 9
   },
   "categories": [
@@ -49,7 +49,7 @@
     {
       "id": "produtividade",
       "label": "Produtividade",
-      "count": 35
+      "count": 38
     },
     {
       "id": "seguranca",
@@ -226,6 +226,20 @@
       "defaultBranch": "main",
       "starsAtCollection": 131073,
       "skillCount": 2
+    },
+    {
+      "id": "obsidianmd/obsidian-skills",
+      "repo": "obsidianmd/obsidian-skills",
+      "url": "https://github.com/obsidianmd/obsidian-skills",
+      "description": "Official Obsidian skills for Markdown, Bases and JSON Canvas.",
+      "license": "MIT",
+      "licenseName": "MIT License",
+      "licenseFile": "licenses/obsidianmd__obsidian-skills.LICENSE",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "commitDate": "2026-12-14T17:50:54Z",
+      "defaultBranch": "main",
+      "starsAtCollection": 59321,
+      "skillCount": 3
     }
   ],
   "skills": [
@@ -2727,6 +2741,17 @@
       "bytes": 4722
     },
     {
+      "name": "json-canvas",
+      "description": "Create and edit JSON Canvas files (.canvas) with nodes, edges, groups, and connections. Use when working with .canvas files, creating visual canvases, mind maps, flowcharts, or when the user mentions Canvas files in Obsidian.",
+      "category": "produtividade",
+      "source": "obsidianmd/obsidian-skills",
+      "license": "MIT",
+      "path": "skills/json-canvas",
+      "entry": "skills/json-canvas/SKILL.md",
+      "files": 2,
+      "bytes": 15224
+    },
+    {
       "name": "knowledge-ops",
       "description": "Knowledge base management, ingestion, sync, and retrieval across multiple storage layers (local files, MCP memory, vector stores, Git repos). Use when the user wants to save, organize, sync, deduplicate, or search across their knowledge systems.",
       "category": "produtividade",
@@ -3352,6 +3377,28 @@
       "entry": "skills/observability-and-instrumentation/SKILL.md",
       "files": 3,
       "bytes": 19121
+    },
+    {
+      "name": "obsidian-bases",
+      "description": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian.",
+      "category": "produtividade",
+      "source": "obsidianmd/obsidian-skills",
+      "license": "MIT",
+      "path": "skills/obsidian-bases",
+      "entry": "skills/obsidian-bases/SKILL.md",
+      "files": 2,
+      "bytes": 25973
+    },
+    {
+      "name": "obsidian-markdown",
+      "description": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
+      "category": "produtividade",
+      "source": "obsidianmd/obsidian-skills",
+      "license": "MIT",
+      "path": "skills/obsidian-markdown",
+      "entry": "skills/obsidian-markdown/SKILL.md",
+      "files": 4,
+      "bytes": 11290
     },
     {
       "name": "openclaw-persona-forge",

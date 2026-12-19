@@ -1,6 +1,6 @@
 # MAIA-AI
 
-Biblioteca central de **450 skills para agentes de IA**, reunidas em um único repositório a partir de **12 projetos open source**. Cada skill é preservada como foi instalada, com autoria, licença e proveniência registradas.
+Biblioteca central de **453 skills para agentes de IA**, reunidas em um único repositório a partir de **13 projetos open source**. Cada skill preserva os arquivos coletados, com autoria, licença e proveniência registradas.
 
 > **Repositório privado.** As skills de terceiros continuam sob as licenças originais dos seus projetos. Leia [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) antes de reutilizar ou redistribuir qualquer conteúdo.
 
@@ -8,16 +8,16 @@ Biblioteca central de **450 skills para agentes de IA**, reunidas em um único r
 
 | Item | Total |
 |---|---:|
-| Skills | 450 |
-| Projetos de origem | 12 |
+| Skills | 453 |
+| Projetos de origem | 13 |
 | Categorias de navegação | 9 |
-| Arquivos preservados em `skills/` | 5.322 |
-| Tamanho de `skills/` | 126,5 MB (132.592.786 bytes) |
-| Licenças | 9 fontes MIT (428 skills) · 3 fontes Apache-2.0 (22 skills) |
+| Arquivos preservados em `skills/` | 5.330 |
+| Tamanho de `skills/` | 126,5 MB (132.645.273 bytes) |
+| Licenças | 10 fontes MIT (431 skills) · 3 fontes Apache-2.0 (22 skills) |
 
 ## Por onde começar
 
-- **Explorar:** [`CATALOG.md`](CATALOG.md) lista as 450 skills por categoria, com descrição, fonte e licença.
+- **Explorar:** [`CATALOG.md`](CATALOG.md) lista as 453 skills por categoria, com descrição, fonte e licença.
 - **Ler uma skill:** abra `skills/<nome>/SKILL.md`. Exemplo: [`skills/design-taste-frontend/SKILL.md`](skills/design-taste-frontend/SKILL.md).
 - **Instalar localmente** com o helper incluído (Node 18+):
 
@@ -25,17 +25,17 @@ Biblioteca central de **450 skills para agentes de IA**, reunidas em um único r
   node scripts/install-skill.mjs --list                  # lista tudo por categoria
   node scripts/install-skill.mjs design-taste-frontend   # instala em ~/.agents/skills
   node scripts/install-skill.mjs --category design       # instala uma categoria inteira
-  node scripts/install-skill.mjs --all                   # instala as 450 skills
+  node scripts/install-skill.mjs --all                   # instala as 453 skills
   ```
 
-  Opções: `--target <dir>` (outro destino), `--dry-run` (só mostra o que faria) e `--force` (substitui pastas existentes). Detalhes em [`docs/INSTALL.md`](docs/INSTALL.md).
+  Opções: `--target <dir>` (outro destino), `--dry-run` (só mostra o que faria) e `--force` (valida as cópias antes de substituir pastas existentes). Detalhes em [`docs/INSTALL.md`](docs/INSTALL.md).
 - **Conferir integridade:** `node scripts/validate.mjs` revalida o acervo inteiro e regrava o relatório em [`docs/VALIDATION.md`](docs/VALIDATION.md).
 
 ## Estrutura
 
 ```text
 MAIA-AI/
-├── skills/                  # 450 pastas: <nome>/SKILL.md + scripts, referências e assets próprios
+├── skills/                  # 453 pastas: <nome>/SKILL.md + scripts, referências e assets próprios
 ├── catalog/
 │   ├── catalog.json         # catálogo legível por máquina (skills, categorias, fontes, totais)
 │   └── sources.csv          # uma linha por projeto de origem
@@ -67,7 +67,7 @@ As pastas em `skills/` são **planas** (`skills/<nome>/`), sem subpasta de categ
 | Design e UX (`design`) | 40 | Sistemas de design, frontend, animação de interface, acessibilidade e prototipagem |
 | Negócios e Operações (`negocios`) | 20 | Faturamento, logística, compras, saúde, contratos e pesquisa de mercado aplicada |
 | Pesquisa e Análise (`pesquisa`) | 27 | Pesquisa profunda, literatura científica, OSINT, análise competitiva e engenharia reversa |
-| Produtividade (`produtividade`) | 35 | Planejamento, handoff, e-mail, calendário, conhecimento pessoal e fluxos de trabalho |
+| Produtividade (`produtividade`) | 38 | Planejamento, handoff, e-mail, calendário, conhecimento pessoal e fluxos de trabalho |
 | Segurança e Privacidade (`seguranca`) | 21 | Hardening, revisão de segurança, conformidade (HIPAA/PHI) e guardrails |
 
 A classificação é editorial e serve só para navegação. A fonte e a licença de cada skill vêm do projeto de origem registrado em [`catalog/catalog.json`](catalog/catalog.json).
@@ -88,10 +88,13 @@ A classificação é editorial e serve só para navegação. A fonte e a licenç
 | [THU-MAIC/OpenMAIC](https://github.com/THU-MAIC/OpenMAIC) | 1 | MIT | `03477abe4e` (2026-12-18) |
 | [morluto/rea](https://github.com/morluto/rea) | 7 | MIT | `974123b829` (2026-12-19) |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 2 | MIT | `bada7b70eb` (2026-12-17) |
+| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 3 | MIT | `43d0e1faa2` (2026-12-14) |
 
-**Ressalva importante:** as skills são o snapshot das instalações locais feito em **2026-12-18**. Os commits acima foram consultados em **2026-12-19** para registrar proveniência e copiar os textos de licença — eles não garantem que o conteúdo local seja idêntico ao HEAD atual de cada projeto. Onde a versão instalada difere do upstream (por exemplo, `deep-research`, cujo snapshot local é mais antigo que o do ECC), prevalece o conteúdo instalado. O histórico completo de decisões, os casos de renomeação e as exclusões estão em [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
+As três skills de Markdown, Bases e Canvas do Obsidian vieram diretamente do commit indicado.
 
-Fora do acervo ficaram as 3 skills nativas do runtime OpenBot (`openbot-data`, `openbot-site-hosting`, `openbot-skill-creator`), por serem componentes do runtime e não parte da biblioteca de 450 skills, e o repositório `zaiddia/NectarLink`, que não tinha nenhum `SKILL.md`.
+**Acervo inicial.** As primeiras 450 skills vieram do snapshot das instalações locais feito em **2026-12-18**. Os commits acima foram consultados em **2026-12-19** para registrar proveniência e copiar os textos de licença — eles não garantem que o conteúdo local seja idêntico ao HEAD atual de cada projeto. Onde a versão instalada difere do upstream (por exemplo, `deep-research`, cujo snapshot local é mais antigo que o do ECC), prevalece o conteúdo instalado. O histórico completo de decisões, os casos de renomeação e as exclusões estão em [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
+
+Fora do acervo ficaram as 3 skills nativas do runtime OpenBot (`openbot-data`, `openbot-site-hosting`, `openbot-skill-creator`), por serem componentes do runtime e não parte da biblioteca de 453 skills, e o repositório `zaiddia/NectarLink`, que não tinha nenhum `SKILL.md`.
 
 ## Antes de executar código de terceiros
 

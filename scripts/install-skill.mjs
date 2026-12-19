@@ -12,7 +12,7 @@
  * Destino padrão: ~/.agents/skills (os.homedir() + .agents/skills).
  * O helper só copia pastas; nunca executa scripts das skills.
  *
- * Códigos de saída: 0 = sucesso; 1 = erro de uso/conflito; 2 = divergência após cópia.
+ * Códigos de saída: 0 = sucesso, 1 = erro de instalação, 2 = divergência do catálogo.
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -32,6 +32,7 @@ const options = {};
 const names = [];
 
 class UsageError extends Error {}
+class CatalogMismatch extends Error {}
 
 function usage() {
   return [
@@ -40,7 +41,7 @@ function usage() {
     'Uso:',
     '  node scripts/install-skill.mjs <nome>...          instala as skills indicadas',
     '  node scripts/install-skill.mjs --category <id>    instala todas as skills da categoria',
-    '  node scripts/install-skill.mjs --all              instala as 450 skills',
+    '  node scripts/install-skill.mjs --all              instala todas as skills',
     '  node scripts/install-skill.mjs --list [--category <id>]',
     '',
     'Opções:',
@@ -121,11 +122,27 @@ function printList(catalog, filterCategory) {
   console.log(`\nTotal: ${total} skill${total === 1 ? '' : 's'}`);
 }
 
+function lstatIfPresent(file) {
+  try {
+    return fs.lstatSync(file);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return null;
+  }
+}
+
+function canonicalPath(file) {
+  if (lstatIfPresent(file)) return fs.realpathSync.native(file);
+  const parent = path.dirname(file);
+  if (parent === file) throw new UsageError(`a unidade ou raiz do destino não existe: ${file}`);
+  return path.join(canonicalPath(parent), path.basename(file));
+}
+
 function resolveTarget() {
-  const raw = options['--target'] || DEFAULT_TARGET;
-  const target = path.resolve(raw);
-  const relToRepo = path.relative(ROOT, target);
-  if (relToRepo === '' || (!relToRepo.startsWith('..') && !path.isAbsolute(relToRepo))) {
+  const target = canonicalPath(path.resolve(options['--target'] || DEFAULT_TARGET));
+  const relToRepo = path.relative(fs.realpathSync.native(ROOT), target);
+  const outsideRepo = relToRepo === '..' || relToRepo.startsWith('..' + path.sep) || path.isAbsolute(relToRepo);
+  if (!outsideRepo) {
     throw new UsageError(`o destino não pode ficar dentro do repositório: ${target}`);
   }
   if (fs.existsSync(target) && !fs.statSync(target).isDirectory()) {
@@ -143,15 +160,80 @@ function countTree(dir) {
     for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
       const full = path.join(current, entry.name);
       const st = fs.lstatSync(full);
-      if (st.isSymbolicLink()) continue;
+      if (st.isSymbolicLink()) throw new UsageError(`link simbólico ou junção na skill: ${full}`);
       if (st.isDirectory()) stack.push(full);
       else if (st.isFile()) {
         files++;
         bytes += st.size;
-      }
+      } else throw new UsageError(`arquivo especial na skill: ${full}`);
     }
   }
   return { files, bytes };
+}
+
+function verifyTree(dir, entry) {
+  if (!lstatIfPresent(dir)?.isDirectory() || !lstatIfPresent(path.join(dir, 'SKILL.md'))?.isFile()) {
+    throw new UsageError(`skill ausente ou incompleta: ${dir}`);
+  }
+  const got = countTree(dir);
+  if (got.files !== entry.files || got.bytes !== entry.bytes) {
+    throw new CatalogMismatch(
+      `${entry.name} diverge do catálogo (esperado ${entry.files} arquivos/${entry.bytes} bytes, obtido ${got.files}/${got.bytes}).`,
+    );
+  }
+  return got;
+}
+
+function applyPlan(target, plan) {
+  fs.mkdirSync(target, { recursive: true });
+  const lock = path.join(target, '.maia-ai-install.lock');
+  try {
+    fs.mkdirSync(lock);
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    throw new UsageError(`instalação em andamento ou interrompida. Confira ${lock} antes de tentar de novo.`);
+  }
+
+  const changes = [];
+  let preserveLock = false;
+  try {
+    const staged = plan.map((item, index) => {
+      const next = path.join(lock, `new-${index}`);
+      const backup = path.join(lock, `old-${index}`);
+      fs.cpSync(item.src, next, { recursive: true, force: false, errorOnExist: true });
+      const size = verifyTree(next, item.entry);
+      return { ...item, next, backup, size, backedUp: false, installed: false };
+    });
+
+    for (const item of staged) {
+      const current = lstatIfPresent(item.dest);
+      if (Boolean(current) !== item.exists ||
+          (current && (!current.isDirectory() || current.ino !== item.original.ino || current.dev !== item.original.dev))) {
+        throw new UsageError(`o destino mudou durante a instalação: ${item.dest}`);
+      }
+      changes.push(item);
+      if (current) {
+        fs.renameSync(item.dest, item.backup);
+        item.backedUp = true;
+      }
+      fs.renameSync(item.next, item.dest);
+      item.installed = true;
+    }
+    return staged;
+  } catch (error) {
+    for (const item of changes.reverse()) {
+      try {
+        if (item.installed) fs.renameSync(item.dest, item.next);
+        if (item.backedUp) fs.renameSync(item.backup, item.dest);
+      } catch (rollbackError) {
+        preserveLock = true;
+        console.error(`Não foi possível restaurar ${item.dest}. Confira ${lock}: ${rollbackError.message}`);
+      }
+    }
+    throw error;
+  } finally {
+    if (!preserveLock) fs.rmSync(lock, { recursive: true, force: true });
+  }
 }
 
 function selectSkills({ catalog, byName, categoryById }) {
@@ -227,22 +309,21 @@ function install() {
   const plan = [];
   const conflicts = [];
   for (const name of selected) {
-    if (name.includes('/') || name.includes('\\') || name === '.' || name === '..') {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) {
       throw new UsageError(`nome de skill inválido no catálogo: ${name}`);
     }
     const src = path.join(SKILLS_DIR, name);
     const dest = path.join(target, name);
     if (path.dirname(dest) !== target) throw new UsageError(`destino suspeito para ${name}`);
     const entry = byName.get(name);
-    if (!fs.existsSync(path.join(src, 'SKILL.md'))) {
-      throw new UsageError(`skill ausente ou incompleta no repositório: skills/${name}/SKILL.md`);
+    const current = lstatIfPresent(dest);
+    if (current && !current.isDirectory()) {
+      throw new UsageError(`o destino existente não é uma pasta comum: ${dest}`);
     }
-    const exists = fs.existsSync(dest);
-    if (exists && !fs.lstatSync(dest).isDirectory()) {
-      throw new UsageError(`já existe um arquivo (não pasta) em ${dest}; remova-o manualmente antes de instalar`);
-    }
+    const exists = Boolean(current);
+    verifyTree(src, entry);
     if (exists && !force) conflicts.push(dest);
-    plan.push({ name, src, dest, entry, exists });
+    plan.push({ name, src, dest, entry, exists, original: current });
   }
 
   if (conflicts.length) {
@@ -261,40 +342,19 @@ function install() {
     return 0;
   }
 
-  fs.mkdirSync(target, { recursive: true });
-  let copied = 0;
-  let hadDivergence = false;
-
-  for (const p of plan) {
-    if (p.exists) fs.rmSync(p.dest, { recursive: true, force: true });
-    fs.cpSync(p.src, p.dest, { recursive: true, force: true, dereference: false, preserveTimestamps: false });
-    copied++;
-
-    const got = countTree(p.dest);
-    const c = p.entry;
-    const ok = got.files === c.files && got.bytes === c.bytes && fs.existsSync(path.join(p.dest, 'SKILL.md'));
-    if (!ok) {
-      hadDivergence = true;
-      console.error(
-        `aviso: ${p.name} copiada, mas divergiu do catálogo (esperado ${c.files} arquivos/${c.bytes} bytes; obtido ${got.files}/${got.bytes}).`,
-      );
-    } else {
-      console.log(`ok  ${p.name} → ${p.dest} (${got.files} arquivo${got.files === 1 ? '' : 's'})`);
-    }
+  const installed = applyPlan(target, plan);
+  for (const { name, dest, size } of installed) {
+    console.log(`ok  ${name} → ${dest} (${size.files} arquivo${size.files === 1 ? '' : 's'})`);
   }
 
-  console.log(`\n${copied} skill${copied === 1 ? '' : 's'} instalada${copied === 1 ? '' : 's'} em ${target}`);
-  return hadDivergence ? 2 : 0;
+  console.log(`\n${installed.length} skill${installed.length === 1 ? '' : 's'} instalada${installed.length === 1 ? '' : 's'} em ${target}`);
+  return 0;
 }
 
 try {
   process.exitCode = install();
 } catch (error) {
-  if (error instanceof UsageError) {
-    console.error(`erro: ${error.message}`);
-    console.error('Use --help para ver as opções.');
-    process.exitCode = 1;
-  } else {
-    throw error;
-  }
+  console.error(`erro: ${error.message}`);
+  if (error instanceof UsageError) console.error('Use --help para ver as opções.');
+  process.exitCode = error instanceof CatalogMismatch ? 2 : 1;
 }

@@ -1,6 +1,6 @@
 # Catálogo de Skills
 
-450 skills organizadas em 9 categorias. Cada link abre o `SKILL.md` original.
+453 skills organizadas em 9 categorias. Cada link abre o `SKILL.md` original.
 
 > A categoria é apenas uma ajuda de navegação; a pasta de origem e a licença de cada skill estão em [catalog/catalog.json](catalog/catalog.json).
 
@@ -13,7 +13,7 @@
 - [Design e UX](#design) — 40 skills
 - [Negócios e Operações](#negocios) — 20 skills
 - [Pesquisa e Análise](#pesquisa) — 27 skills
-- [Produtividade](#produtividade) — 35 skills
+- [Produtividade](#produtividade) — 38 skills
 - [Segurança e Privacidade](#seguranca) — 21 skills
 
 ---
@@ -465,9 +465,12 @@
 - [**intent-driven-development**](skills/intent-driven-development/SKILL.md) — Turn ambiguous or high-impact product and engineering changes into scoped, verifiable acceptance criteria before or alongside implementation. Use when a user asks to clarify a feature, define acceptance criteria, de-risk a security/data/migration/integration change, prepare implementation requirements for another agent, or make a complex request testable. Do not trigger for trivial edits, straightforward fixes, active debugging, code review, or implementation requests whose acceptance conditions are already clear unless the user explicitly invokes this skill. _(affaan-m/ECC · MIT)_
 - [**interview-me**](skills/interview-me/SKILL.md) — Extracts what the user actually wants instead of what they think they should want. Achieves this through one-question-at-a-time interview until ~95% confidence about the underlying intent. Use when an ask is underspecified ("build me X" without "for whom" or "why now"), when the user explicitly invokes ("interview me", "grill me", "are we sure?", "stress-test my thinking"), or when you catch yourself silently filling in ambiguous requirements before any plan, spec, or code exists. _(addyosmani/agent-skills · MIT)_
 - [**jira-integration**](skills/jira-integration/SKILL.md) — Retrieves Jira tickets, analyzes requirements, updates ticket status, adds comments, or transitions issues via MCP or direct REST API patterns. _(affaan-m/ECC · MIT)_
+- [**json-canvas**](skills/json-canvas/SKILL.md) — Create and edit JSON Canvas files (.canvas) with nodes, edges, groups, and connections. Use when working with .canvas files, creating visual canvases, mind maps, flowcharts, or when the user mentions Canvas files in Obsidian. _(obsidianmd/obsidian-skills · MIT)_
 - [**knowledge-ops**](skills/knowledge-ops/SKILL.md) — Knowledge base management, ingestion, sync, and retrieval across multiple storage layers (local files, MCP memory, vector stores, Git repos). Use when the user wants to save, organize, sync, deduplicate, or search across their knowledge systems. _(affaan-m/ECC · MIT)_
 - [**loop-me**](skills/loop-me/SKILL.md) — Grill me about specs for the workflows I want to build, within this workspace. _(mattpocock/skills · MIT)_
 - [**messages-ops**](skills/messages-ops/SKILL.md) — Evidence-first live messaging workflow for ECC. Use when the user wants to read texts or DMs, recover a recent one-time code, inspect a thread before replying, or prove which message source was actually checked. _(affaan-m/ECC · MIT)_
+- [**obsidian-bases**](skills/obsidian-bases/SKILL.md) — Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian. _(obsidianmd/obsidian-skills · MIT)_
+- [**obsidian-markdown**](skills/obsidian-markdown/SKILL.md) — Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes. _(obsidianmd/obsidian-skills · MIT)_
 - [**plan-canvas**](skills/plan-canvas/SKILL.md) — Open plans and HTML artifacts in a local browser canvas where the human annotates elements, chats, and approves or requests changes without leaving the page. Use when presenting a plan for review, or when feedback like "move this, change that" is easier pointed at than typed. _(affaan-m/ECC · MIT)_
 - [**planning-and-task-breakdown**](skills/planning-and-task-breakdown/SKILL.md) — Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into implementable tasks. Use when a task feels too large to start, when you need to estimate scope, or when parallel work is possible. _(addyosmani/agent-skills · MIT)_
 - [**product-capability**](skills/product-capability/SKILL.md) — Translate PRD intent, roadmap asks, or product discussions into an implementation-ready capability plan that exposes constraints, invariants, interfaces, and unresolved decisions before multi-service work starts. Use when the user needs an ECC-native PRD-to-SRS lane instead of vague planning prose. _(affaan-m/ECC · MIT)_
