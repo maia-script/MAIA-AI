@@ -1,0 +1,3 @@
+# Preserva os bytes originais das skills: sem conversão de fim de linha (CRLF/LF)
+# na entrada ou na saída do Git, independentemente da configuração local.
+* -text

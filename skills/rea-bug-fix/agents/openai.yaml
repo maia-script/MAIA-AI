@@ -1,0 +1,6 @@
+interface:
+  display_name: REA bug fix
+  short_description: Fix a defect at its owning boundary with an independent regression
+  default_prompt: Use $rea-bug-fix to trace this defect to the code that owns it, fix it there with a regression that fails on main, and remove what the fix supersedes.
+policy:
+  allow_implicit_invocation: false

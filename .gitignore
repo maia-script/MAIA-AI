@@ -1,0 +1,8 @@
+# Lixo de sistema operacional e diretórios gerados por execução local de skills
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+__pycache__/
+.venv/
+venv/
